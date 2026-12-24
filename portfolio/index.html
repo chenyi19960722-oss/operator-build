@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operator-Built Web Studio — Landing Pages, Booking UI &amp; Mini Dashboards</title>
+  <style>
+    /* =====================================================================
+       PORTFOLIO DESIGN TOKENS
+       Modern minimalist: warm white canvas, deep charcoal ink, indigo + amber.
+       ===================================================================== */
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-alt: #F3F0EA;
+      --ink: #1C1E21;
+      --ink-muted: #555B64;
+      --ink-soft: #7A818C;
+      --border: #E5E1D8;
+      --indigo: #4F46E5;
+      --indigo-dark: #4338CA;
+      --indigo-soft: #EEF2FF;
+      --indigo-border: #C7D2FE;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --ok: #0F766E;
+      --ok-soft: #CCFBF1;
+      --shadow-sm: 0 1px 2px rgba(28, 30, 33, 0.05);
+      --shadow-md: 0 12px 32px rgba(28, 30, 33, 0.07);
+      --shadow-lg: 0 24px 60px rgba(28, 30, 33, 0.16);
+      --radius: 18px;
+      --max-w: 1120px;
+      --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Sticky Nav */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 249, 246, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+      gap: 14px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16.5px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #FFF;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .lang-btn:hover { border-color: var(--indigo); color: var(--indigo); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--indigo);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.22);
+    }
+    .btn-primary:hover { background: var(--indigo-dark); transform: translateY(-1px); }
+    .btn-dark {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .btn-dark:hover { background: #2D3138; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--ink-soft); background: var(--surface-alt); }
+    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 9px; }
+    .btn-block { width: 100%; }
+
+    .menu-toggle {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 18px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+    .mobile-drawer {
+      display: none;
+      padding: 10px 22px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      padding: 10px 8px;
+      border-radius: 8px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .mobile-drawer a:hover { background: var(--surface-alt); color: var(--ink); }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 48px;
+    }
+    .hero-inner {
+      max-width: 880px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
+      flex-shrink: 0;
+    }
+    h1 {
+      font-size: clamp(2.05rem, 4.4vw, 3.35rem);
+      line-height: 1.12;
+      letter-spacing: -0.032em;
+      margin: 0 0 20px;
+      font-weight: 800;
+    }
+    .hero-accent { color: var(--indigo); }
+    .hero-sub {
+      font-size: clamp(1rem, 1.45vw, 1.16rem);
+      color: var(--ink-muted);
+      max-width: 680px;
+      margin: 0 0 30px;
+    }
+    .hero-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 42px;
+    }
+
+    /* Verified Metrics Strip */
+    .metrics-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .metrics-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+    }
+    .verified-tag {
+      background: var(--amber-soft);
+      color: #92400E;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.02em;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .metric-item {
+      padding-right: 12px;
+      border-right: 1px solid var(--border);
+    }
+    .metric-item:last-child { border-right: none; padding-right: 0; }
+    .metric-num {
+      font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .metric-desc {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Section */
+    section { padding: 62px 0; }
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 34px;
+    }
+    .kicker {
+      color: var(--indigo);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      letter-spacing: -0.026em;
+      line-height: 1.18;
+      margin: 0 0 10px;
+    }
+    .section-sub { margin: 0; color: var(--ink-muted); font-size: 15.5px; }
+
+    /* Capabilities */
+    .caps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .cap-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cap-num {
+      display: inline-flex;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-size: 11.5px;
+      font-weight: 800;
+      font-family: var(--mono);
+      margin-bottom: 14px;
+    }
+    .cap-card h3 { margin: 0 0 8px; font-size: 17px; letter-spacing: -0.01em; }
+    .cap-card p { margin: 0; font-size: 14.5px; color: var(--ink-muted); }
+
+    /* Demo Cards */
+    .demos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .demo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .demo-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--indigo-border);
+    }
+    .demo-thumb {
+      height: 186px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .mini-window {
+      width: 100%;
+      height: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow: hidden;
+    }
+    .mw-bar { display: flex; align-items: center; justify-content: space-between; font-size: 10px; color: var(--ink-soft); font-family: var(--mono); }
+    .mw-dots { display: flex; gap: 4px; }
+    .mw-dots i { width: 6px; height: 6px; border-radius: 50%; background: #D6D1C6; display: block; }
+    .mw-line { height: 8px; border-radius: 5px; background: #EAE6DD; }
+    .mw-line.dark { background: var(--ink); width: 62%; height: 10px; }
+    .mw-line.indigo { background: var(--indigo); width: 38%; height: 16px; border-radius: 6px; }
+    .mw-row { display: flex; gap: 8px; align-items: center; }
+    .mw-box { flex: 1; border: 1px solid var(--border); border-radius: 7px; padding: 6px; background: var(--bg); }
+    .mw-chip { display: inline-block; padding: 2px 6px; border-radius: 999px; font-size: 9px; font-weight: 700; }
+
+    .demo-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .demo-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+    .demo-body h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: -0.015em; line-height: 1.28; }
+    .demo-body p { margin: 0 0 18px; font-size: 14px; color: var(--ink-muted); flex: 1; }
+    .demo-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .demo-actions .btn { flex: 1; min-width: 110px; }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+    .price-card.featured {
+      border: 2px solid var(--indigo);
+      box-shadow: var(--shadow-md);
+    }
+    .popular-badge {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--amber);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .tier-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .tier-name { font-size: 18px; font-weight: 800; margin: 0; }
+    .tier-eta {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+    }
+    .tier-price {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin: 6px 0 10px;
+    }
+    .tier-price strong { font-size: 40px; letter-spacing: -0.03em; line-height: 1; }
+    .tier-price span { font-size: 13px; color: var(--ink-soft); font-weight: 600; }
+    .tier-desc { font-size: 13.5px; color: var(--ink-muted); margin: 0 0 18px; }
+    .tier-features {
+      list-style: none;
+      margin: 0 0 24px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--ink-muted);
+      flex: 1;
+    }
+    .tier-features li { display: flex; gap: 8px; align-items: flex-start; }
+    .tier-features li::before { content: "✓"; color: var(--indigo); font-weight: 800; flex-shrink: 0; }
+    .pricing-footnote {
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    /* Process */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .step-idx {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--indigo);
+      margin-bottom: 8px;
+    }
+    .step-card h3 { margin: 0 0 6px; font-size: 15.5px; }
+    .step-card p { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
+
+    /* FAQ */
+    .faq-grid {
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 20px;
+      background: transparent;
+      border: none;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .faq-plus { font-size: 20px; color: var(--ink-soft); transition: transform 0.18s ease; line-height: 1; }
+    .faq-item.open .faq-plus { transform: rotate(45deg); color: var(--indigo); }
+    .faq-a {
+      display: none;
+      padding: 0 20px 18px;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Contact Card */
+    .contact-panel {
+      background: var(--ink);
+      color: #FAF9F6;
+      border-radius: 24px;
+      padding: 36px 32px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+    }
+    .contact-panel h2 { color: #FFFFFF; margin-bottom: 12px; }
+    .contact-panel p { color: rgba(250, 249, 246, 0.78); margin: 0 0 18px; font-size: 15px; }
+    .contact-note {
+      font-size: 12.5px;
+      color: rgba(250, 249, 246, 0.62);
+      border-left: 2px solid var(--amber);
+      padding-left: 12px;
+    }
+    .contact-list { display: flex; flex-direction: column; gap: 10px; }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .contact-row small { display: block; font-size: 11px; color: rgba(250, 249, 246, 0.58); text-transform: uppercase; letter-spacing: 0.05em; }
+    .contact-row code {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: #FCD34D;
+      word-break: break-all;
+    }
+    .copy-mini {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .copy-mini:hover { background: var(--indigo); border-color: var(--indigo); }
+
+    /* Footer */
+    footer {
+      padding: 36px 0 46px;
+      border-top: 1px solid var(--border);
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Interactive Demo Preview Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(28, 30, 33, 0.72);
+      padding: 18px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .preview-modal {
+      width: 100%;
+      max-width: 1220px;
+      height: min(88vh, 840px);
+      background: var(--surface);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .pm-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .pm-title { font-weight: 700; font-size: 14.5px; }
+    .pm-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .vp-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .vp-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .vp-btn.active { background: var(--ink); color: #FFF; }
+    .pm-stage {
+      flex: 1;
+      background: #E8E4DB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      overflow: hidden;
+    }
+    .pm-stage.mobile-mode { padding: 14px; }
+    .pm-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #FFF;
+      transition: width 0.2s ease;
+    }
+    .pm-stage.mobile-mode .pm-iframe {
+      width: 390px;
+      max-width: 100%;
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      border: 6px solid var(--ink);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .metric-item:nth-child(2) { border-right: none; }
+      .caps-grid, .demos-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-panel { grid-template-columns: 1fr; padding: 28px 22px; }
+    }
+    @media (max-width: 760px) {
+      .nav-links, .nav-cta { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .hero { padding: 42px 0 36px; }
+      section { padding: 46px 0; }
+      .process-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .metrics-grid { grid-template-columns: 1fr; }
+      .metric-item { border-right: none; border-bottom: 1px solid var(--border); padding: 0 0 12px; }
+      .metric-item:last-child { border-bottom: none; padding-bottom: 0; }
+      .hero-cta .btn { width: 100%; }
+      .contact-row { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-mark">OB</span>
+        <span data-i18n="brand">OperatorBuild</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#work" data-i18n="navWork">Live Demos</a>
+        <a href="#pricing" data-i18n="navPricing">Pricing</a>
+        <a href="#process" data-i18n="navProcess">Process</a>
+        <a href="#faq" data-i18n="navFaq">FAQ</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="nav-right">
+        <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">
+          <span>🌐</span><span id="langLabel">中文</span>
+        </button>
+        <a class="btn btn-primary btn-sm nav-cta" href="#contact" data-i18n="navCta">Start a Project</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu">☰</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#work" data-i18n="navWork">Live Demos</a>
+      <a href="#pricing" data-i18n="navPricing">Pricing</a>
+      <a href="#process" data-i18n="navProcess">Process</a>
+      <a href="#faq" data-i18n="navFaq">FAQ</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span data-i18n="heroBadge">Available for freelance · USDT / USDC accepted</span>
+        </div>
+
+        <h1 data-i18n-html="heroTitle">
+          Fast, mobile-first landing pages, interactive service menus &amp; mini dashboards — <span class="hero-accent">built by a real operator</span> with 280+ monthly paid orders proven.
+        </h1>
+
+        <p class="hero-sub" data-i18n="heroSub">
+          I run a real brick-and-mortar business and built my own live checkout &amp; operations web app with AI. Now I build clean, zero-bloat web pages for small businesses, indie projects, and creators worldwide.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#work" data-i18n="ctaDemos">Explore Interactive Demos</a>
+          <a class="btn btn-secondary" href="#pricing" data-i18n="ctaPricing">View Pricing ($59–$149)</a>
+        </div>
+
+        <!-- Verified Real Metrics -->
+        <div class="metrics-card">
+          <div class="metrics-label">
+            <span data-i18n="metricsTitle">My Own Live Business System · Last 30 Days</span>
+            <span class="verified-tag" data-i18n="metricsTag">Real Operator Data</span>
+          </div>
+          <div class="metrics-grid">
+            <div class="metric-item">
+              <div class="metric-num">286</div>
+              <div class="metric-desc" data-i18n="m1Desc">Valid paid orders</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-num">115</div>
+              <div class="metric-desc" data-i18n="m2Desc">Paying customers</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-num">~2.5×</div>
+              <div class="metric-desc" data-i18n="m3Desc">Repeat orders / customer</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-num">~3.1%</div>
+              <div class="metric-desc" data-i18n="m4Desc">Invalid / refund rate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities -->
+    <section style="padding-top: 24px;">
+      <div class="container">
+        <div class="caps-grid">
+          <div class="cap-card">
+            <span class="cap-num">01</span>
+            <h3 data-i18n="cap1Title">No-Download Mobile-First H5</h3>
+            <p data-i18n="cap1Desc">Instant web pages that open directly from links, QR codes, or social bios—smooth on phones with zero app install.</p>
+          </div>
+          <div class="cap-card">
+            <span class="cap-num">02</span>
+            <h3 data-i18n="cap2Title">Built for Orders, Not Fluff</h3>
+            <p data-i18n="cap2Desc">Clear pricing, instant quotes, sharp CTAs, and practical workflows shaped by real day-to-day revenue operations.</p>
+          </div>
+          <div class="cap-card">
+            <span class="cap-num">03</span>
+            <h3 data-i18n="cap3Title">Clean, Fast, Ownable Code</h3>
+            <p data-i18n="cap3Desc">Zero heavy frameworks or vendor lock-in. Host free on Vercel or GitHub Pages and edit copy or colors anytime.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Demos -->
+    <section id="work">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker" data-i18n="workKicker">Live Interactive Templates</div>
+          <h2 data-i18n="workTitle">Click and test real demos across industries</h2>
+          <p class="section-sub" data-i18n="workSub">Every demo runs locally with real interactions—switch themes, calculate live quotes, filter tasks, and test mobile responsiveness right here.</p>
+        </div>
+
+        <div class="demos-grid">
+          <!-- Demo 1 -->
+          <article class="demo-card">
+            <div class="demo-thumb" aria-hidden="true">
+              <div class="mini-window">
+                <div class="mw-bar">
+                  <div class="mw-dots"><i></i><i></i><i></i></div>
+                  <span>saas-waitlist</span>
+                </div>
+                <div class="mw-line dark" style="width:74%;"></div>
+                <div class="mw-line" style="width:88%;"></div>
+                <div class="mw-row">
+                  <div class="mw-line indigo"></div>
+                  <div class="mw-line" style="width:30%; height:16px; border-radius:6px;"></div>
+                </div>
+                <div class="mw-row" style="margin-top:auto;">
+                  <div class="mw-box"><span class="mw-chip" style="background:var(--indigo-soft); color:var(--indigo);">$19/mo</span></div>
+                  <div class="mw-box" style="border-color:var(--indigo);"><span class="mw-chip" style="background:var(--amber-soft); color:#92400E;">Save 20%</span></div>
+                  <div class="mw-box"><span class="mw-chip" style="background:var(--surface-alt); color:var(--ink-muted);">$99/mo</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="demo-body">
+              <div class="demo-tag" data-i18n="d1Tag">SaaS · AI Tool · Creator</div>
+              <h3 data-i18n="d1Title">SaaS / Project Waitlist Landing Page</h3>
+              <p data-i18n="d1Desc">Feature comparison table, monthly/annual pricing toggle, theme color switcher, waitlist form preview, and FAQ accordion.</p>
+              <div class="demo-actions">
+                <button class="btn btn-primary btn-sm preview-btn" type="button" data-demo="../demos/saas-landing-page.html" data-title-key="d1Title" data-i18n="btnPreview">Live Preview</button>
+                <a class="btn btn-secondary btn-sm" href="../demos/saas-landing-page.html" target="_blank" rel="noopener" data-i18n="btnNewTab">Open Tab ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Demo 2 -->
+          <article class="demo-card">
+            <div class="demo-thumb" aria-hidden="true">
+              <div class="mini-window">
+                <div class="mw-bar">
+                  <div class="mw-dots"><i></i><i></i><i></i></div>
+                  <span>booking-quote</span>
+                </div>
+                <div class="mw-row">
+                  <div class="mw-box" style="border-color:var(--indigo); background:var(--indigo-soft);"><div class="mw-line dark" style="width:70%;"></div></div>
+                  <div class="mw-box"><div class="mw-line" style="width:65%;"></div></div>
+                </div>
+                <div class="mw-row">
+                  <span class="mw-chip" style="background:var(--ink); color:#FFF;">09:30</span>
+                  <span class="mw-chip" style="background:var(--surface-alt); color:var(--ink-muted);">11:30</span>
+                  <span class="mw-chip" style="background:var(--indigo-soft); color:var(--indigo);">14:30</span>
+                  <span class="mw-chip" style="background:var(--surface-alt); color:var(--ink-muted);">17:30</span>
+                </div>
+                <div class="mw-box" style="margin-top:auto; display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:10px; color:var(--ink-soft); font-weight:600;">WELCOME10</span>
+                  <span style="font-size:13px; font-weight:800; color:var(--ink);">$97</span>
+                </div>
+              </div>
+            </div>
+            <div class="demo-body">
+              <div class="demo-tag" data-i18n="d2Tag">Beauty · Coaching · Repair · Menu</div>
+              <h3 data-i18n="d2Title">Service Booking &amp; Quote Page</h3>
+              <p data-i18n="d2Desc">Switch between 3 industry presets, pick services &amp; add-ons, choose date/time slots, apply promo codes, and copy instant receipts.</p>
+              <div class="demo-actions">
+                <button class="btn btn-primary btn-sm preview-btn" type="button" data-demo="../demos/service-booking-quote.html" data-title-key="d2Title" data-i18n="btnPreview">Live Preview</button>
+                <a class="btn btn-secondary btn-sm" href="../demos/service-booking-quote.html" target="_blank" rel="noopener" data-i18n="btnNewTab">Open Tab ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Demo 3 -->
+          <article class="demo-card">
+            <div class="demo-thumb" aria-hidden="true">
+              <div class="mini-window">
+                <div class="mw-bar">
+                  <div class="mw-dots"><i></i><i></i><i></i></div>
+                  <span>mini-dashboard</span>
+                </div>
+                <div class="mw-row">
+                  <div class="mw-box"><span style="font-size:11px; font-weight:800;">$12.4k</span></div>
+                  <div class="mw-box"><span style="font-size:11px; font-weight:800; color:var(--indigo);">46.5%</span></div>
+                  <div class="mw-box"><span style="font-size:11px; font-weight:800; color:var(--amber);">4 open</span></div>
+                </div>
+                <svg viewBox="0 0 220 56" width="100%" height="56" style="margin-top:auto;">
+                  <rect x="8" y="30" width="26" height="24" rx="4" fill="#E5E1D8"/>
+                  <rect x="44" y="22" width="26" height="32" rx="4" fill="#C7D2FE"/>
+                  <rect x="80" y="16" width="26" height="38" rx="4" fill="#4F46E5"/>
+                  <rect x="116" y="20" width="26" height="34" rx="4" fill="#C7D2FE"/>
+                  <rect x="152" y="10" width="26" height="44" rx="4" fill="#4F46E5"/>
+                  <rect x="188" y="6" width="26" height="48" rx="4" fill="#D97706"/>
+                </svg>
+              </div>
+            </div>
+            <div class="demo-body">
+              <div class="demo-tag" data-i18n="d3Tag">Ops · Revenue · Task Tracking</div>
+              <h3 data-i18n="d3Title">Lightweight Business Dashboard</h3>
+              <p data-i18n="d3Desc">Interactive SVG revenue &amp; repeat-rate charts, 7d/30d/90d switching, live task status progression, task creation, and CSV export.</p>
+              <div class="demo-actions">
+                <button class="btn btn-primary btn-sm preview-btn" type="button" data-demo="../demos/business-mini-dashboard.html" data-title-key="d3Title" data-i18n="btnPreview">Live Preview</button>
+                <a class="btn btn-secondary btn-sm" href="../demos/business-mini-dashboard.html" target="_blank" rel="noopener" data-i18n="btnNewTab">Open Tab ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker" data-i18n="priceKicker">Transparent Pricing</div>
+          <h2 data-i18n="priceTitle">Fixed-scope packages, paid in USDT / USDC</h2>
+          <p class="section-sub" data-i18n="priceSub">Clear deliverables, predictable turnaround, and zero surprise retainer fees.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Basic -->
+          <div class="price-card">
+            <div class="tier-head">
+              <h3 class="tier-name" data-i18n="t1Name">Basic</h3>
+              <span class="tier-eta" data-i18n="t1Eta">48h Delivery</span>
+            </div>
+            <div class="tier-price">
+              <strong>$59</strong>
+              <span>USD / USDT / USDC</span>
+            </div>
+            <p class="tier-desc" data-i18n="t1Desc">Best for a fast, sharp single-page launch or mobile service menu.</p>
+            <ul class="tier-features" id="t1List"></ul>
+            <a class="btn btn-secondary btn-block" href="#contact" data-i18n="t1Cta">Book Basic ($59)</a>
+          </div>
+
+          <!-- Standard -->
+          <div class="price-card featured">
+            <span class="popular-badge" data-i18n="popular">Best Value</span>
+            <div class="tier-head">
+              <h3 class="tier-name" data-i18n="t2Name">Standard</h3>
+              <span class="tier-eta" data-i18n="t2Eta">3 Days</span>
+            </div>
+            <div class="tier-price">
+              <strong>$99</strong>
+              <span>USD / USDT / USDC</span>
+            </div>
+            <p class="tier-desc" data-i18n="t2Desc">Best for interactive quotes, bookings, or high-converting SaaS waitlists.</p>
+            <ul class="tier-features" id="t2List"></ul>
+            <a class="btn btn-primary btn-block" href="#contact" data-i18n="t2Cta">Book Standard ($99)</a>
+          </div>
+
+          <!-- Premium -->
+          <div class="price-card">
+            <div class="tier-head">
+              <h3 class="tier-name" data-i18n="t3Name">Premium</h3>
+              <span class="tier-eta" data-i18n="t3Eta">5 Days</span>
+            </div>
+            <div class="tier-price">
+              <strong>$149</strong>
+              <span>USD / USDT / USDC</span>
+            </div>
+            <p class="tier-desc" data-i18n="t3Desc">Best for lightweight dashboards or a full 2-page client flow.</p>
+            <ul class="tier-features" id="t3List"></ul>
+            <a class="btn btn-secondary btn-block" href="#contact" data-i18n="t3Cta">Book Premium ($149)</a>
+          </div>
+        </div>
+
+        <p class="pricing-footnote" data-i18n="priceNote">
+          Scope includes clean static HTML/CSS/JS ready for free hosting on Vercel or GitHub Pages. Custom APIs, databases, or live payment gateways can be quoted separately.
+        </p>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" style="padding-top: 24px;">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker" data-i18n="procKicker">How We Work</div>
+          <h2 data-i18n="procTitle">Simple 4-step delivery</h2>
+        </div>
+        <div class="process-grid">
+          <div class="step-card">
+            <div class="step-idx">STEP 01</div>
+            <h3 data-i18n="p1Title">Quick Brief</h3>
+            <p data-i18n="p1Desc">Send your offer, copy, brand colors, and any reference link. We lock scope and price upfront.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-idx">STEP 02</div>
+            <h3 data-i18n="p2Title">First Live Link</h3>
+            <p data-i18n="p2Desc">Get an interactive draft link fast (typically within 24–36h) to test directly on your phone.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-idx">STEP 03</div>
+            <h3 data-i18n="p3Title">Focused Revisions</h3>
+            <p data-i18n="p3Desc">We refine wording, spacing, colors, and interactive states until every click feels crisp.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-idx">STEP 04</div>
+            <h3 data-i18n="p4Title">Clean Handoff</h3>
+            <p data-i18n="p4Desc">Receive clean, dependency-free files plus simple Vercel / GitHub Pages deployment steps.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" style="padding-top: 24px;">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">FAQ</div>
+          <h2 data-i18n="faqTitle">Straight answers before you book</h2>
+        </div>
+        <div class="faq-grid" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" style="padding-top: 16px;">
+      <div class="container">
+        <div class="contact-panel">
+          <div>
+            <h2 data-i18n="contactTitle">Ready to launch your page?</h2>
+            <p data-i18n="contactDesc">Send a short message with your industry, goal, and preferred tier ($59 / $99 / $149). Escrow payments via LaborX or CryptoTask in USDT/USDC are welcome.</p>
+            <div class="contact-note" data-i18n="contactNote">
+              Typical reply within 12 hours. Happy to start via LaborX / CryptoTask escrow or direct USDT / USDC.
+            </div>
+          </div>
+
+          <div class="contact-list" id="contactList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span data-i18n="footerLeft">OperatorBuild · Mobile-First Web Pages, Booking UI &amp; Mini Dashboards</span>
+      <span data-i18n="footerRight">Single-file HTML/CSS/JS · Zero fabricated reviews</span>
+    </div>
+  </footer>
+
+  <!-- Demo Preview Modal -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div class="preview-modal">
+      <div class="pm-bar">
+        <span class="pm-title" id="pmTitle">Interactive Demo</span>
+        <div class="pm-controls">
+          <div class="vp-toggle" role="group" aria-label="Viewport size">
+            <button class="vp-btn active" type="button" data-vp="desktop" data-i18n="vpDesktop">Desktop</button>
+            <button class="vp-btn" type="button" data-vp="mobile" data-i18n="vpMobile">Mobile</button>
+          </div>
+          <a class="btn btn-secondary btn-sm" id="pmNewTab" href="#" target="_blank" rel="noopener" data-i18n="btnNewTab">Open Tab ↗</a>
+          <button class="btn btn-dark btn-sm" id="pmClose" type="button" data-i18n="btnClose">Close ×</button>
+        </div>
+      </div>
+      <div class="pm-stage" id="pmStage">
+        <iframe class="pm-iframe" id="pmIframe" title="Interactive demo preview"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       REPLACE ONLY THIS OBJECT BEFORE DEPLOYING TO VERCEL / GITHUB PAGES
+       ===================================================================== */
+    const CONTACT_CONFIG = {
+      email: "chenyi19960722@gmail.com",
+      telegram: "",   // Optional: e.g. "@yourname"
+      laborx: "",     // Optional: paste your LaborX profile URL later
+      cryptotask: ""  // Optional: paste your CryptoTask profile URL later
+    };
+
+    const COPY = {
+      en: {
+        brand: "OperatorBuild",
+        navWork: "Live Demos",
+        navPricing: "Pricing",
+        navProcess: "Process",
+        navFaq: "FAQ",
+        navContact: "Contact",
+        navCta: "Start a Project",
+        heroBadge: "Available for freelance · USDT / USDC accepted",
+        heroTitle: 'Fast, mobile-first landing pages, interactive service menus &amp; mini dashboards — <span class="hero-accent">built by a real operator</span> with 280+ monthly paid orders proven.',
+        heroSub: "I run a real brick-and-mortar business and independently built my own live checkout & operations web system using AI. I ship clean, zero-bloat web pages for small businesses, indie projects, and creators worldwide.",
+        ctaDemos: "Explore Interactive Demos",
+        ctaPricing: "View Pricing ($59–$149)",
+        metricsTitle: "My Own Live Business System · Last 30 Days",
+        metricsTag: "Real Operator Data",
+        m1Desc: "Valid paid orders",
+        m2Desc: "Paying customers",
+        m3Desc: "Repeat orders / customer",
+        m4Desc: "Invalid / refund rate",
+        cap1Title: "No-Download Mobile-First H5",
+        cap1Desc: "Instant web pages that open directly from links, QR codes, or social bios—smooth on phones with zero app install.",
+        cap2Title: "Built for Orders, Not Fluff",
+        cap2Desc: "Clear pricing, instant quotes, sharp CTAs, and practical workflows shaped by real day-to-day revenue operations.",
+        cap3Title: "Clean, Fast, Ownable Code",
+        cap3Desc: "Zero heavy frameworks or vendor lock-in. Host free on Vercel or GitHub Pages and edit copy or colors anytime.",
+        workKicker: "Live Interactive Templates",
+        workTitle: "Click and test real demos across industries",
+        workSub: "Every demo runs locally with real interactions—switch themes, calculate live quotes, filter tasks, and test mobile responsiveness right here.",
+        d1Tag: "SaaS · AI Tool · Creator",
+        d1Title: "SaaS / Project Waitlist Landing Page",
+        d1Desc: "Feature comparison table, monthly/annual pricing toggle, theme color switcher, waitlist form preview, and FAQ accordion.",
+        d2Tag: "Beauty · Coaching · Repair · Menu",
+        d2Title: "Service Booking & Quote Page",
+        d2Desc: "Switch between 3 industry presets, pick services & add-ons, choose date/time slots, apply promo codes, and copy instant receipts.",
+        d3Tag: "Ops · Revenue · Task Tracking",
+        d3Title: "Lightweight Business Dashboard",
+        d3Desc: "Interactive SVG revenue & repeat-rate charts, 7d/30d/90d switching, live task status progression, task creation, and CSV export.",
+        btnPreview: "Live Preview",
+        btnNewTab: "Open Tab ↗",
+        btnClose: "Close ×",
+        vpDesktop: "Desktop",
+        vpMobile: "Mobile",
+        priceKicker: "Transparent Pricing",
+        priceTitle: "Fixed-scope packages, paid in USDT / USDC",
+        priceSub: "Clear deliverables, predictable turnaround, and zero surprise retainer fees.",
+        popular: "Best Value",
+        t1Name: "Basic",
+        t1Eta: "48h Delivery",
+        t1Desc: "Best for a fast, sharp single-page launch or mobile service menu.",
+        t1Features: [
+          "1 responsive mobile-first landing or menu page",
+          "Clean HTML/CSS/JS (no heavy dependencies)",
+          "Custom branding, colors & copy integration",
+          "1 focused revision round",
+          "Ready-to-host static file"
+        ],
+        t1Cta: "Book Basic ($59)",
+        t2Name: "Standard",
+        t2Eta: "3 Days",
+        t2Desc: "Best for interactive quotes, bookings, or high-converting SaaS waitlists.",
+        t2Features: [
+          "Everything in Basic + interactive JS flows",
+          "Pricing toggle, booking/quote calculator, or waitlist UI",
+          "Mobile sticky action bar & desktop QA",
+          "2 revision rounds included",
+          "Step-by-step Vercel / GitHub Pages guide"
+        ],
+        t2Cta: "Book Standard ($99)",
+        t3Name: "Premium",
+        t3Eta: "5 Days",
+        t3Desc: "Best for lightweight dashboards or a full 2-page client flow.",
+        t3Features: [
+          "Lightweight dashboard OR 2 connected pages",
+          "Interactive SVG charts, filters & status actions",
+          "CSV export + optional EN/ZH language toggle",
+          "3 revision rounds included",
+          "Hands-on deployment handoff support"
+        ],
+        t3Cta: "Book Premium ($149)",
+        priceNote: "Scope includes clean static HTML/CSS/JS ready for free hosting on Vercel or GitHub Pages. Custom APIs, databases, or live payment gateways can be quoted separately.",
+        procKicker: "How We Work",
+        procTitle: "Simple 4-step delivery",
+        p1Title: "Quick Brief",
+        p1Desc: "Send your offer, copy, brand colors, and any reference link. We lock scope and price upfront.",
+        p2Title: "First Live Link",
+        p2Desc: "Get an interactive draft link fast (typically within 24–36h) to test directly on your phone.",
+        p3Title: "Focused Revisions",
+        p3Desc: "We refine wording, spacing, colors, and interactive states until every click feels crisp.",
+        p4Title: "Clean Handoff",
+        p4Desc: "Receive clean, dependency-free files plus simple Vercel / GitHub Pages deployment steps.",
+        faqTitle: "Straight answers before you book",
+        faqs: [
+          {
+            q: "How do payments work?",
+            a: "I accept USDT / USDC directly or through LaborX / CryptoTask escrow for peace of mind. Fixed-price packages ($59 / $99 / $149) keep everything transparent with no hidden fees."
+          },
+          {
+            q: "Do I need to pay for expensive hosting?",
+            a: "No. Everything is built as clean static HTML/CSS/JS, so you can host it free on Vercel, GitHub Pages, or Netlify—or drop it straight into your existing host."
+          },
+          {
+            q: "Can you connect a real form, Telegram alert, or backend later?",
+            a: "Yes. The frontend demos are structured cleanly so they can hook up to Formspree, Supabase, Google Sheets, Telegram bots, or a custom API whenever you are ready."
+          },
+          {
+            q: "What do you need from me to get started?",
+            a: "Just your business/project name, a short list of features or services/prices, preferred color vibe, and 1 reference link if you have one. I can help draft clean copy structure if needed."
+          }
+        ],
+        contactTitle: "Ready to launch your page?",
+        contactDesc: "Send a short message with your industry, goal, and preferred tier ($59 / $99 / $149). Escrow payments via LaborX or CryptoTask in USDT/USDC are welcome.",
+        contactNote: "Typical reply within 12 hours. Happy to start via LaborX / CryptoTask escrow or direct USDT / USDC.",
+        copy: "Copy",
+        copied: "Copied!",
+        footerLeft: "OperatorBuild · Mobile-First Web Pages, Booking UI & Mini Dashboards",
+        footerRight: "Single-file HTML/CSS/JS · Zero fabricated reviews",
+        toggleLabel: "中文"
+      },
+      zh: {
+        brand: "OperatorBuild",
+        navWork: "交互作品",
+        navPricing: "透明报价",
+        navProcess: "合作流程",
+        navFaq: "常见问题",
+        navContact: "联系下单",
+        navCta: "立即咨询",
+        heroBadge: "可接远程单 · 支持 USDT / USDC 结算",
+        heroTitle: '快速、手机优先的落地页、交互预约/报价页与轻量数据看板 —— <span class="hero-accent">由真实经营者打造</span>，月均 280+ 有效付款验证。',
+        heroSub: "我本人真实经营线下实体生意，并用 AI 独立开发上线了正在跑收款的业务网页系统。现在面向海外各类小商家、独立项目和创作者，交付干净、即开即用的网页产品。",
+        ctaDemos: "体验交互演示",
+        ctaPricing: "查看报价 ($59–$149)",
+        metricsTitle: "本人真实上线业务系统 · 近 30 天数据",
+        metricsTag: "真实经营数据",
+        m1Desc: "有效付款订单",
+        m2Desc: "成交顾客人数",
+        m3Desc: "人均复购次数",
+        m4Desc: "无效 / 退款率",
+        cap1Title: "免下载 · 手机优先 H5",
+        cap1Desc: "点开链接或扫码即可使用，无需下载 App，适配海外主流手机浏览器与社媒主页入口。",
+        cap2Title: "以成交与效率为导向",
+        cap2Desc: "报价清晰、操作顺手、重点突出，结构来自真实每天跑单收款的业务经验。",
+        cap3Title: "代码轻量 · 自己完全掌控",
+        cap3Desc: "无臃肿框架与平台绑定，可免费部署到 Vercel 或 GitHub Pages，随时改文案换配色。",
+        workKicker: "跨行业交互母版",
+        workTitle: "点击即可实测 3 套真实可交互 Demo",
+        workSub: "全部无后端报错、打开即用：支持切主题色、算实时报价、筛待办任务，并可在弹窗内切换桌面/手机视图预览。",
+        d1Tag: "SaaS · AI 工具 · 独立项目",
+        d1Title: "SaaS / 项目候补名单落地页",
+        d1Desc: "含卖点对比表、月付/年付定价切换、品牌配色实时预览、候补表单验证预览与 FAQ 折叠栏。",
+        d2Tag: "美业 · 私教 · 维修 · 菜单",
+        d2Title: "通用服务预约与实时报价页",
+        d2Desc: "内置 3 套行业预设一键切换，选服务与加购项、选日期时段、输优惠码、生成并复制预约单摘要。",
+        d3Tag: "营收 · 订单 · 待办推进",
+        d3Title: "轻量业务与营收数据看板",
+        d3Desc: "纯 SVG 营收与复购率图表、7/30/90 天切换、待处理队列筛选、状态推进按钮、新增任务与导出 CSV。",
+        btnPreview: "页内预览",
+        btnNewTab: "新标签打开 ↗",
+        btnClose: "关闭 ×",
+        vpDesktop: "桌面端",
+        vpMobile: "手机端",
+        priceKicker: "透明三档报价",
+        priceTitle: "固定范围与工期，支持 USDT / USDC",
+        priceSub: "清晰交付、明确修改次数，没有隐藏月费与套路。",
+        popular: "推荐档位",
+        t1Name: "基础档 Basic",
+        t1Eta: "48 小时交付",
+        t1Desc: "适合快速上线的高转化单页落地页或手机版服务菜单页。",
+        t1Features: [
+          "1 个响应式手机优先单页 / 菜单展示页",
+          "干净轻量 HTML/CSS/JS（无臃肿依赖）",
+          "按你的品牌配色与文案定制",
+          "含 1 次集中修改",
+          "交付可直接托管的静态文件"
+        ],
+        t1Cta: "选择基础档 ($59)",
+        t2Name: "标准档 Standard",
+        t2Eta: "3 天交付",
+        t2Desc: "适合带实时报价的预约页，或带定价切换的 SaaS 候补落地页。",
+        t2Features: [
+          "包含基础档全部内容 + 完整前端交互",
+          "定价切换 / 实时报价计算 / 表单预览 UI",
+          "手机底部快捷栏与双端排版自检",
+          "含 2 次修改",
+          "附 Vercel / GitHub Pages 免费部署说明"
+        ],
+        t2Cta: "选择标准档 ($99)",
+        t3Name: "进阶档 Premium",
+        t3Eta: "5 天交付",
+        t3Desc: "适合轻量业务管理看板，或“落地页 + 预约/看板”双页组合。",
+        t3Features: [
+          "轻量数据看板 OR 2 个联动页面",
+          "交互式 SVG 图表、筛选与状态推进按钮",
+          "真实导出 CSV + 可选双语切换",
+          "含 3 次修改",
+          "协助完成上线部署与交付验收"
+        ],
+        t3Cta: "选择进阶档 ($149)",
+        priceNote: "以上报价含可直接部署到 Vercel / GitHub Pages 的静态 HTML/CSS/JS。如需接入真实后端数据库、API 或线上支付网关，可另行评估报价。",
+        procKicker: "合作流程",
+        procTitle: "简单 4 步，快速上线",
+        p1Title: "1. 对齐需求",
+        p1Desc: "发我业务介绍、文案/价格和配色偏好，提前锁定交付范围与报价。",
+        p2Title: "2. 24–36h 出初稿",
+        p2Desc: "先给可交互预览链接，让你直接在手机和电脑上点测效果。",
+        p3Title: "3. 集中精修",
+        p3Desc: "按约定次数微调文案、间距、配色与交互细节，直到顺手清晰。",
+        p4Title: "4. 干净交付",
+        p4Desc: "交付零依赖源码文件与简单部署步骤，你拥有 100% 所有权。",
+        faqTitle: "下单前常见问题",
+        faqs: [
+          {
+            q: "怎么付款更安全？",
+            a: "支持 USDT / USDC，推荐走 LaborX 或 CryptoTask 平台担保交易，按约定交付验收放款，透明省心。"
+          },
+          {
+            q: "上线需要每月买很贵的服务器吗？",
+            a: "不需要。交付的是轻量静态 HTML/CSS/JS，可直接免费托管在 Vercel、GitHub Pages 或 Netlify，也可放进你现有网站。"
+          },
+          {
+            q: "后续可以接入真实表单、Telegram 通知或后端吗？",
+            a: "可以。前端结构已做好模块化预留，后续随时能接 Formspree、Supabase、Google Sheets、Telegram 机器人或自定义接口。"
+          },
+          {
+            q: "开始前需要我准备什么？",
+            a: "只需提供品牌/项目名、核心卖点或服务价格清单、喜欢的配色风格（如有参考链接更好）。文案结构不够完善也没关系，我可以协助梳理。"
+          }
+        ],
+        contactTitle: "准备上线你的网页了吗？",
+        contactDesc: "私信发我你的行业、目标和倾向档位（$59 / $99 / $149）。欢迎通过 LaborX 或 CryptoTask 使用 USDT/USDC 担保下单。",
+        contactNote: "通常 12 小时内回复。支持通过 LaborX / CryptoTask 担保或直接 USDT / USDC 开启合作。",
+        copy: "复制",
+        copied: "已复制!",
+        footerLeft: "OperatorBuild · 手机优先网页、预约报价页与轻量数据看板",
+        footerRight: "单文件 HTML/CSS/JS · 拒绝虚构评价",
+        toggleLabel: "EN"
+      }
+    };
+
+    let currentLang = "en";
+
+    function renderListsAndDynamic() {
+      const c = COPY[currentLang];
+
+      [["t1List", c.t1Features], ["t2List", c.t2Features], ["t3List", c.t3Features]].forEach(function (pair) {
+        const ul = document.getElementById(pair[0]);
+        ul.innerHTML = "";
+        pair[1].forEach(function (text) {
+          const li = document.createElement("li");
+          li.textContent = text;
+          ul.appendChild(li);
+        });
+      });
+
+      const faqList = document.getElementById("faqList");
+      faqList.innerHTML = "";
+      c.faqs.forEach(function (item, idx) {
+        const div = document.createElement("div");
+        div.className = "faq-item" + (idx === 0 ? " open" : "");
+        const btn = document.createElement("button");
+        btn.className = "faq-q";
+        btn.type = "button";
+        btn.innerHTML = '<span>' + item.q + '</span><span class="plus">+</span>';
+        const ans = document.createElement("div");
+        ans.className = "faq-a";
+        ans.textContent = item.a;
+        btn.addEventListener("click", function () { div.classList.toggle("open"); });
+        div.appendChild(btn);
+        div.appendChild(ans);
+        faqList.appendChild(div);
+      });
+
+      const contactList = document.getElementById("contactList");
+      const items = [
+        { label: "Email", val: CONTACT_CONFIG.email, href: CONTACT_CONFIG.email ? "mailto:" + CONTACT_CONFIG.email : "" },
+        { label: "Telegram", val: CONTACT_CONFIG.telegram, href: CONTACT_CONFIG.telegram ? "https://t.me/" + CONTACT_CONFIG.telegram.replace(/^@/, "") : "" },
+        { label: "LaborX (USDT / USDC Escrow)", val: CONTACT_CONFIG.laborx, href: CONTACT_CONFIG.laborx },
+        { label: "CryptoTask (USDT / USDC Escrow)", val: CONTACT_CONFIG.cryptotask, href: CONTACT_CONFIG.cryptotask }
+      ].filter(function (it) {
+        return it.val && !String(it.val).trim().startsWith("[YOUR_");
+      });
+      contactList.innerHTML = "";
+      items.forEach(function (it) {
+        const row = document.createElement("div");
+        row.className = "contact-row";
+        const valHtml = it.href
+          ? '<a href="' + it.href + '" style="text-decoration:none;"' + (it.href.startsWith("http") ? ' target="_blank" rel="noopener"' : '') + '><code>' + it.val + '</code></a>'
+          : '<code>' + it.val + '</code>';
+        row.innerHTML = '<div><small>' + it.label + '</small>' + valHtml + '</div>';
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "copy-mini";
+        btn.textContent = c.copy;
+        btn.addEventListener("click", function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(it.val).then(function () {
+              btn.textContent = c.copied;
+              setTimeout(function () { btn.textContent = c.copy; }, 1400);
+            }).catch(function () {});
+          }
+        });
+        row.appendChild(btn);
+        contactList.appendChild(row);
+      });
+      if (items.length === 1 && items[0].label === "Email") {
+        const escrowHint = document.createElement("div");
+        escrowHint.className = "contact-row";
+        escrowHint.innerHTML = '<div><small>' + (currentLang === "zh" ? "担保结算" : "Escrow & Platforms") + '</small><span style="font-size:13px; color:rgba(250,249,246,0.8);">' + (currentLang === "zh" ? "支持 LaborX / CryptoTask 担保下单（发邮件即可对接）" : "LaborX / CryptoTask escrow link sent on request") + '</span></div>';
+        contactList.appendChild(escrowHint);
+      }
+    }
+
+    function applyLang(lang) {
+      currentLang = lang;
+      const c = COPY[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        const key = el.getAttribute("data-i18n");
+        if (c[key] !== undefined) el.textContent = c[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+        const key = el.getAttribute("data-i18n-html");
+        if (c[key] !== undefined) el.innerHTML = c[key];
+      });
+      document.getElementById("langLabel").textContent = c.toggleLabel;
+      renderListsAndDynamic();
+    }
+
+    document.getElementById("langToggle").addEventListener("click", function () {
+      applyLang(currentLang === "en" ? "zh" : "en");
+    });
+
+    // Mobile drawer
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    menuToggle.addEventListener("click", function () { mobileDrawer.classList.toggle("open"); });
+    mobileDrawer.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () { mobileDrawer.classList.remove("open"); });
+    });
+
+    // Interactive Demo Modal
+    const modal = document.getElementById("previewModal");
+    const iframe = document.getElementById("pmIframe");
+    const stage = document.getElementById("pmStage");
+    const pmTitle = document.getElementById("pmTitle");
+    const pmNewTab = document.getElementById("pmNewTab");
+
+    function openPreview(url, titleKey) {
+      pmTitle.textContent = COPY[currentLang][titleKey] || "Interactive Demo";
+      iframe.src = url;
+      pmNewTab.href = url;
+      stage.classList.remove("mobile-mode");
+      document.querySelectorAll(".vp-btn").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-vp") === "desktop");
+      });
+      modal.classList.add("open");
+    }
+
+    function closePreview() {
+      modal.classList.remove("open");
+      iframe.src = "about:blank";
+    }
+
+    document.querySelectorAll(".preview-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        openPreview(btn.getAttribute("data-demo"), btn.getAttribute("data-title-key"));
+      });
+    });
+
+    document.querySelectorAll(".vp-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const vp = btn.getAttribute("data-vp");
+        document.querySelectorAll(".vp-btn").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        stage.classList.toggle("mobile-mode", vp === "mobile");
+      });
+    });
+
+    document.getElementById("pmClose").addEventListener("click", closePreview);
+    modal.addEventListener("click", function (e) { if (e.target === modal) closePreview(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("open")) closePreview(); });
+
+    applyLang("en");
+  </script>
+</body>
+</html>
