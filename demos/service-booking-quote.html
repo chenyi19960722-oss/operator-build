@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Booking &amp; Instant Quote Template</title>
+  <style>
+    /* =====================================================================
+       REUSABLE BOOKING & QUOTE THEME TOKENS
+       Switch presets below or edit PRESETS in JS to adapt to any industry.
+       ===================================================================== */
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-alt: #F3F1EC;
+      --ink: #1C1E21;
+      --ink-muted: #5A5F68;
+      --ink-soft: #7E848E;
+      --border: #E5E2DA;
+      --accent: #4F46E5;
+      --accent-hover: #4338CA;
+      --accent-soft: #EEF2FF;
+      --accent-border: #C7D2FE;
+      --warm: #D97706;
+      --warm-soft: #FEF3C7;
+      --success: #0F766E;
+      --success-soft: #CCFBF1;
+      --danger: #B91C1C;
+      --shadow-sm: 0 1px 2px rgba(28, 30, 33, 0.05);
+      --shadow-md: 0 12px 30px rgba(28, 30, 33, 0.08);
+      --radius: 16px;
+      --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding-bottom: 90px;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, textarea, select { font-family: inherit; }
+
+    .demo-bar {
+      background: var(--ink);
+      color: #F4F4F2;
+      font-size: 12.5px;
+      padding: 8px 16px;
+    }
+    .demo-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .demo-pill { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
+    .demo-dot { width: 7px; height: 7px; border-radius: 50%; background: #F59E0B; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .top-header {
+      padding: 28px 0 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .biz-brand { display: flex; align-items: center; gap: 12px; }
+    .biz-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #FFF;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+    .biz-brand h1 { margin: 0; font-size: clamp(1.35rem, 2.5vw, 1.8rem); letter-spacing: -0.02em; }
+    .biz-brand p { margin: 2px 0 0; color: var(--ink-muted); font-size: 13.5px; }
+
+    .preset-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .preset-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn.active { background: var(--ink); color: #FFF; }
+
+    /* Main Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 24px;
+      padding: 26px 0 40px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16.5px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .step-hint { font-size: 12.5px; color: var(--ink-soft); }
+
+    /* Service Cards */
+    .service-list { display: flex; flex-direction: column; gap: 10px; }
+    .service-item {
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: var(--bg);
+    }
+    .service-item:hover { border-color: var(--accent-border); }
+    .service-item.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .service-info h3 { margin: 0 0 3px; font-size: 15px; }
+    .service-info p { margin: 0; font-size: 13px; color: var(--ink-muted); }
+    .service-meta {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .service-price { font-size: 16px; font-weight: 800; color: var(--ink); }
+    .service-dur { font-size: 11.5px; color: var(--ink-soft); }
+
+    /* Add-ons */
+    .addon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .addon-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      background: var(--bg);
+      transition: all 0.15s ease;
+    }
+    .addon-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .addon-card strong { display: block; font-size: 13.5px; }
+    .addon-card small { color: var(--ink-soft); font-size: 12px; }
+    .qty-tag {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Segmented Controls */
+    .seg-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .seg-btn {
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      background: var(--bg);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn strong { display: block; font-size: 13.5px; }
+    .seg-btn small { color: var(--ink-soft); font-size: 12px; }
+    .seg-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+
+    /* Date & Time Pickers */
+    .date-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .date-pill {
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 4px;
+      text-align: center;
+      background: var(--bg);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .date-pill small { display: block; font-size: 11px; color: var(--ink-soft); text-transform: uppercase; }
+    .date-pill strong { font-size: 15px; display: block; }
+    .date-pill.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
+    .date-pill.active small { color: rgba(255,255,255,0.72); }
+
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .slot-btn {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 6px;
+      background: var(--bg);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .slot-btn.active { background: var(--accent); color: #FFF; border-color: var(--accent); }
+    .slot-btn:disabled {
+      opacity: 0.42;
+      text-decoration: line-through;
+      cursor: not-allowed;
+      background: var(--surface-alt);
+    }
+
+    /* Form Fields */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      outline: none;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--accent); background: #FFF; }
+    .err-msg { color: var(--danger); font-size: 12.5px; min-height: 16px; margin-bottom: 8px; }
+
+    /* Quote Summary Sidebar */
+    .summary-card {
+      position: sticky;
+      top: 20px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+    .summary-card h2 { margin: 0 0 14px; font-size: 17px; }
+    .sum-lines { display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; }
+    .sum-line { display: flex; justify-content: space-between; gap: 10px; color: var(--ink-muted); }
+    .sum-line strong { color: var(--ink); font-weight: 600; }
+    .sum-divider { height: 1px; background: var(--border); margin: 14px 0; }
+    .promo-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .promo-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 13px;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      background: var(--bg);
+    }
+    .promo-status { font-size: 12px; min-height: 16px; margin-bottom: 10px; color: var(--ink-soft); }
+    .promo-status.ok { color: var(--success); font-weight: 600; }
+    .promo-status.bad { color: var(--danger); }
+
+    .sum-total {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .sum-total span { font-size: 14px; font-weight: 600; color: var(--ink-muted); }
+    .sum-total strong { font-size: 28px; letter-spacing: -0.025em; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #FFF; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--bg); color: var(--ink); border-color: var(--border); }
+    .btn-secondary:hover { background: var(--surface-alt); }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 8px 12px; font-size: 12.5px; }
+
+    .saved-list { margin-top: 16px; }
+    .saved-item {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      margin-bottom: 8px;
+    }
+    .saved-item strong { display: block; font-family: var(--mono); color: var(--accent); }
+
+    /* Mobile Sticky Checkout Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      box-shadow: 0 -8px 24px rgba(28, 30, 33, 0.08);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .mobile-bar-total small { display: block; font-size: 11.5px; color: var(--ink-soft); }
+    .mobile-bar-total strong { font-size: 20px; letter-spacing: -0.02em; }
+
+    /* Confirmation Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(28, 30, 33, 0.55);
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+    .receipt-box {
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+      margin: 14px 0;
+      white-space: pre-line;
+      font-family: var(--mono);
+    }
+    .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .modal-actions .btn { flex: 1; }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .summary-card { position: static; }
+      .mobile-bar { display: flex; }
+    }
+    @media (max-width: 600px) {
+      .addon-grid, .form-grid, .seg-row { grid-template-columns: 1fr; }
+      .date-strip { grid-template-columns: repeat(4, 1fr); }
+      .slot-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">
+    <div class="demo-bar-inner">
+      <div class="demo-pill">
+        <span class="demo-dot"></span>
+        <span>Interactive Template · Service Booking &amp; Live Quote (Demo Data)</span>
+      </div>
+      <span>Promo code to test: <strong style="font-family: var(--mono); color: #FCD34D;">WELCOME10</strong></span>
+    </div>
+  </div>
+
+  <header class="top-header">
+    <div class="container header-row">
+      <div class="biz-brand">
+        <div class="biz-badge" id="bizIcon">S</div>
+        <div>
+          <h1 id="bizName">Northside Care Studio</h1>
+          <p id="bizTagline">Choose a service, pick your time, and get an instant quote.</p>
+        </div>
+      </div>
+
+      <div class="preset-switch" role="group" aria-label="Switch industry preset">
+        <button class="preset-btn active" type="button" data-preset="beauty">Beauty &amp; Studio</button>
+        <button class="preset-btn" type="button" data-preset="coaching">Private Coaching</button>
+        <button class="preset-btn" type="button" data-preset="repair">Home Repair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <!-- Left Column: Selection Flow -->
+    <div>
+      <!-- Step 1: Primary Service -->
+      <div class="panel">
+        <div class="step-head">
+          <h2 class="step-title"><span class="step-num">1</span> Select primary service</h2>
+          <span class="step-hint">Required</span>
+        </div>
+        <div class="service-list" id="serviceList"></div>
+      </div>
+
+      <!-- Step 2: Optional Add-ons -->
+      <div class="panel">
+        <div class="step-head">
+          <h2 class="step-title"><span class="step-num">2</span> Add-ons &amp; extras</h2>
+          <span class="step-hint">Tap to toggle</span>
+        </div>
+        <div class="addon-grid" id="addonGrid"></div>
+      </div>
+
+      <!-- Step 3: Options, Date & Time -->
+      <div class="panel">
+        <div class="step-head">
+          <h2 class="step-title"><span class="step-num">3</span> Speed, date &amp; time slot</h2>
+          <span class="step-hint" id="durHint">Est. 60 min</span>
+        </div>
+
+        <div class="seg-row" role="group" aria-label="Booking speed">
+          <button class="seg-btn active" type="button" data-speed="standard">
+            <strong>Standard Scheduling</strong>
+            <small>No extra fee</small>
+          </button>
+          <button class="seg-btn" type="button" data-speed="express">
+            <strong>Priority / Express (+20%)</strong>
+            <small>Guaranteed fast turnaround</small>
+          </button>
+        </div>
+
+        <div class="date-strip" id="dateStrip"></div>
+        <div class="slot-grid" id="slotGrid"></div>
+      </div>
+
+      <!-- Step 4: Contact Details -->
+      <div class="panel" id="detailsPanel">
+        <div class="step-head">
+          <h2 class="step-title"><span class="step-num">4</span> Your booking details</h2>
+          <span class="step-hint">Demo only</span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="custName">Full name *</label>
+            <input type="text" id="custName" placeholder="Alex Rivera" />
+          </div>
+          <div class="field">
+            <label for="custContact">Phone / WhatsApp / Telegram *</label>
+            <input type="text" id="custContact" placeholder="+1 555-0100 or @handle" />
+          </div>
+          <div class="field full">
+            <label for="custNotes">Notes or special requests</label>
+            <textarea id="custNotes" rows="2" placeholder="Parking note, goal, preferred style, or address..."></textarea>
+          </div>
+        </div>
+        <div class="err-msg" id="bookingErr" role="alert"></div>
+      </div>
+    </div>
+
+    <!-- Right Column: Sticky Live Quote -->
+    <aside class="summary-card" id="summaryCard">
+      <h2>Live Quote Summary</h2>
+      <div class="sum-lines" id="sumLines"></div>
+      <div class="sum-divider"></div>
+
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="WELCOME10" aria-label="Promo code" />
+        <button class="btn btn-secondary btn-sm" id="applyPromoBtn" type="button">Apply</button>
+      </div>
+      <div class="promo-status" id="promoStatus">Try WELCOME10 for 10% off.</div>
+
+      <div class="sum-total">
+        <span>Estimated total</span>
+        <strong id="grandTotal">$65</strong>
+      </div>
+
+      <button class="btn btn-primary btn-block" id="confirmBookingBtn" type="button">Confirm Demo Booking</button>
+      <p style="margin:10px 0 0; font-size:12px; color:var(--ink-soft); text-align:center;">
+        No payment charged. Stored locally to preview the handoff flow.
+      </p>
+
+      <div class="saved-list" id="savedBookingsWrap" style="display:none;">
+        <div class="sum-divider"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong style="font-size:13px;">Saved Demo Bookings</strong>
+          <button class="btn btn-secondary btn-sm" id="clearBookingsBtn" type="button" style="padding:4px 8px; font-size:11.5px;">Clear</button>
+        </div>
+        <div id="savedBookings"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Mobile Sticky Bottom Bar -->
+  <div class="mobile-bar">
+    <div class="mobile-bar-total">
+      <small id="mobileMeta">1 service · 60 min</small>
+      <strong id="mobileTotal">$65</strong>
+    </div>
+    <button class="btn btn-primary" id="mobileConfirmBtn" type="button">Confirm Booking</button>
+  </div>
+
+  <!-- Confirmation Receipt Modal -->
+  <div class="modal-backdrop" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 id="receiptTitle" style="margin:0; font-size:20px;">Booking Request Created</h3>
+        <span style="background:var(--success-soft); color:var(--success); padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700;">Confirmed (Demo)</span>
+      </div>
+      <div class="receipt-box" id="receiptText"></div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="copyReceiptBtn" type="button">Copy Summary</button>
+        <button class="btn btn-primary" id="closeReceiptBtn" type="button">Done</button>
+      </div>
+      <div id="copyFeedback" style="font-size:12px; color:var(--success); margin-top:8px; min-height:16px; text-align:center;"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "booking_quote_demo_v1";
+
+      const PRESETS = {
+        beauty: {
+          icon: "N",
+          name: "Northside Care Studio",
+          tagline: "Salon, skincare & wellness — instant quote and online scheduling.",
+          services: [
+            { id: "cut", name: "Signature Cut & Finish", desc: "Consultation, wash, precision cut, and styling.", price: 65, dur: 60 },
+            { id: "glow", name: "Express Renewal Facial", desc: "Deep cleanse, hydration mask, and soothing massage.", price: 85, dur: 75 },
+            { id: "pkg", name: "Full Refresh Package", desc: "Hair styling + renewal facial + brow shaping.", price: 135, dur: 120 }
+          ],
+          addons: [
+            { id: "scalp", name: "Scalp Treatment", desc: "15 min soothing care", price: 22, dur: 15 },
+            { id: "brow", name: "Brow Shaping", desc: "Clean finish", price: 18, dur: 15 },
+            { id: "mask", name: "Repair Mask", desc: "Moisture boost", price: 15, dur: 10 },
+            { id: "kit", name: "Travel Care Kit", desc: "Take-home essentials", price: 24, dur: 0 }
+          ]
+        },
+        coaching: {
+          icon: "F",
+          name: "FormLab Personal Coaching",
+          tagline: "1-on-1 training, mobility assessment, and custom weekly plans.",
+          services: [
+            { id: "trial", name: "Assessment & Trial Session", desc: "Movement screen, goal mapping, and 1-on-1 workout.", price: 55, dur: 60 },
+            { id: "pt1", name: "Single 1-on-1 Coaching", desc: "Focused strength or conditioning session.", price: 80, dur: 60 },
+            { id: "pack4", name: "4-Session Starter Pack", desc: "Weekly coaching plus check-ins and plan sheet.", price: 280, dur: 240 }
+          ],
+          addons: [
+            { id: "plan", name: "Custom Home Plan PDF", desc: "4-week routine", price: 35, dur: 0 },
+            { id: "video", name: "Form Video Review", desc: "Async feedback", price: 25, dur: 15 },
+            { id: "mob", name: "Mobility Add-on", desc: "Extra 20 min", price: 20, dur: 20 },
+            { id: "macro", name: "Habit Checklist", desc: "Simple weekly guide", price: 18, dur: 0 }
+          ]
+        },
+        repair: {
+          icon: "H",
+          name: "HandyGrid Home & Tech",
+          tagline: "Fast local installation, repairs, and smart home setup quotes.",
+          services: [
+            { id: "diag", name: "On-Site Inspection & Fix", desc: "Troubleshooting plus minor adjustment or repair.", price: 60, dur: 60 },
+            { id: "mount", name: "TV / Shelf Mounting", desc: "Level install with clean cable hiding.", price: 95, dur: 90 },
+            { id: "smart", name: "Smart Home Starter Setup", desc: "Router, lock, or smart lighting setup & walkthrough.", price: 140, dur: 120 }
+          ],
+          addons: [
+            { id: "cable", name: "Cable Kit & Cover", desc: "Clean wall finish", price: 20, dur: 15 },
+            { id: "wall", name: "Brick / Concrete Mount", desc: "Heavy-duty anchors", price: 30, dur: 20 },
+            { id: "haul", name: "Old Part Disposal", desc: "Eco pickup", price: 18, dur: 10 },
+            { id: "ext", name: "Extra 30 Min Labor", desc: "Additional small fix", price: 35, dur: 30 }
+          ]
+        }
+      };
+
+      const SLOTS = [
+        { time: "09:30", booked: false },
+        { time: "10:30", booked: true },
+        { time: "11:30", booked: false },
+        { time: "13:00", booked: false },
+        { time: "14:30", booked: false },
+        { time: "16:00", booked: true },
+        { time: "17:30", booked: false },
+        { time: "19:00", booked: false }
+      ];
+
+      function buildDates() {
+        const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        const list = [];
+        const base = new Date();
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(base.getTime() + i * 86400000);
+          list.push({
+            id: d.toISOString().slice(0, 10),
+            day: i === 0 ? "Today" : days[d.getDay()],
+            num: d.getDate(),
+            label: months[d.getMonth()] + " " + d.getDate()
+          });
+        }
+        return list;
+      }
+
+      const DATES = buildDates();
+
+      const state = {
+        preset: "beauty",
+        serviceId: PRESETS.beauty.services[0].id,
+        addonIds: [],
+        speed: "standard",
+        dateId: DATES[0].id,
+        slot: "09:30",
+        promoApplied: false
+      };
+
+      function getPreset() { return PRESETS[state.preset]; }
+      function getService() {
+        const p = getPreset();
+        return p.services.find(function (s) { return s.id === state.serviceId; }) || p.services[0];
+      }
+
+      function calcTotals() {
+        const p = getPreset();
+        const svc = getService();
+        const addons = p.addons.filter(function (a) { return state.addonIds.includes(a.id); });
+        const addonsSum = addons.reduce(function (acc, a) { return acc + a.price; }, 0);
+        const subtotal = svc.price + addonsSum;
+        const expressFee = state.speed === "express" ? Math.round(subtotal * 0.2) : 0;
+        const preDiscount = subtotal + expressFee;
+        const discount = state.promoApplied ? Math.round(preDiscount * 0.1) : 0;
+        const total = preDiscount - discount;
+        const dur = svc.dur + addons.reduce(function (acc, a) { return acc + a.dur; }, 0);
+        return { svc, addons, addonsSum, expressFee, discount, total, dur };
+      }
+
+      function renderHeader() {
+        const p = getPreset();
+        document.getElementById("bizIcon").textContent = p.icon;
+        document.getElementById("bizName").textContent = p.name;
+        document.getElementById("bizTagline").textContent = p.tagline;
+      }
+
+      function renderServices() {
+        const p = getPreset();
+        const wrap = document.getElementById("serviceList");
+        wrap.innerHTML = "";
+        p.services.forEach(function (svc) {
+          const el = document.createElement("div");
+          el.className = "service-item" + (svc.id === state.serviceId ? " selected" : "");
+          el.setAttribute("role", "button");
+          el.setAttribute("tabindex", "0");
+          el.innerHTML =
+            '<div class="service-info"><h3>' + svc.name + '</h3><p>' + svc.desc + '</p></div>' +
+            '<div class="service-meta"><div class="service-price">$' + svc.price + '</div><div class="service-dur">' + svc.dur + ' min</div></div>';
+          el.addEventListener("click", function () {
+            state.serviceId = svc.id;
+            renderServices();
+            renderSummary();
+          });
+          el.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); }
+          });
+          wrap.appendChild(el);
+        });
+      }
+
+      function renderAddons() {
+        const p = getPreset();
+        const wrap = document.getElementById("addonGrid");
+        wrap.innerHTML = "";
+        p.addons.forEach(function (addon) {
+          const active = state.addonIds.includes(addon.id);
+          const el = document.createElement("div");
+          el.className = "addon-card" + (active ? " selected" : "");
+          el.setAttribute("role", "button");
+          el.setAttribute("tabindex", "0");
+          el.innerHTML =
+            '<div><strong>' + addon.name + '</strong><small>' + addon.desc + '</small></div>' +
+            '<span class="qty-tag">' + (active ? "✓ +$" : "+$") + addon.price + '</span>';
+          el.addEventListener("click", function () {
+            if (active) {
+              state.addonIds = state.addonIds.filter(function (id) { return id !== addon.id; });
+            } else {
+              state.addonIds.push(addon.id);
+            }
+            renderAddons();
+            renderSummary();
+          });
+          el.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); }
+          });
+          wrap.appendChild(el);
+        });
+      }
+
+      function renderDates() {
+        const wrap = document.getElementById("dateStrip");
+        wrap.innerHTML = "";
+        DATES.forEach(function (d) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "date-pill" + (d.id === state.dateId ? " active" : "");
+          btn.innerHTML = "<small>" + d.day + "</small><strong>" + d.num + "</strong>";
+          btn.addEventListener("click", function () {
+            state.dateId = d.id;
+            renderDates();
+            renderSummary();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderSlots() {
+        const wrap = document.getElementById("slotGrid");
+        wrap.innerHTML = "";
+        SLOTS.forEach(function (s) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "slot-btn" + (s.time === state.slot ? " active" : "");
+          btn.disabled = s.booked;
+          btn.textContent = s.booked ? s.time + " (Full)" : s.time;
+          btn.addEventListener("click", function () {
+            state.slot = s.time;
+            renderSlots();
+            renderSummary();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderSummary() {
+        const t = calcTotals();
+        const dateObj = DATES.find(function (d) { return d.id === state.dateId; }) || DATES[0];
+        document.getElementById("durHint").textContent = "Est. " + t.dur + " min";
+        const wrap = document.getElementById("sumLines");
+        wrap.innerHTML = "";
+
+        function addLine(left, right) {
+          const div = document.createElement("div");
+          div.className = "sum-line";
+          div.innerHTML = "<span>" + left + "</span><strong>" + right + "</strong>";
+          wrap.appendChild(div);
+        }
+
+        addLine(t.svc.name, "$" + t.svc.price);
+        t.addons.forEach(function (a) { addLine("+ " + a.name, "$" + a.price); });
+        if (t.expressFee > 0) addLine("Priority / Express (20%)", "+$" + t.expressFee);
+        if (t.discount > 0) addLine("Promo WELCOME10 (10%)", "-$" + t.discount);
+        addLine("Schedule", dateObj.label + " · " + state.slot);
+        addLine("Duration", t.dur + " min");
+
+        document.getElementById("grandTotal").textContent = "$" + t.total;
+        document.getElementById("mobileTotal").textContent = "$" + t.total;
+        document.getElementById("mobileMeta").textContent = (1 + t.addons.length) + " item(s) · " + t.dur + " min";
+      }
+
+      function readBookings() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const list = raw ? JSON.parse(raw) : [];
+          return Array.isArray(list) ? list : [];
+        } catch (e) { return []; }
+      }
+
+      function saveBookings(list) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 6))); } catch (e) {}
+      }
+
+      function renderSavedBookings() {
+        const list = readBookings();
+        const wrap = document.getElementById("savedBookingsWrap");
+        const box = document.getElementById("savedBookings");
+        if (list.length === 0) {
+          wrap.style.display = "none";
+          return;
+        }
+        wrap.style.display = "block";
+        box.innerHTML = "";
+        list.forEach(function (b) {
+          const div = document.createElement("div");
+          div.className = "saved-item";
+          div.innerHTML = "<strong>" + b.ref + " · $" + b.total + "</strong><div>" + b.service + "</div><small style='color:var(--ink-soft)'>" + b.when + " · " + b.name + "</small>";
+          box.appendChild(div);
+        });
+      }
+
+      function submitBooking() {
+        const name = document.getElementById("custName").value.trim();
+        const contact = document.getElementById("custContact").value.trim();
+        const notes = document.getElementById("custNotes").value.trim();
+        const err = document.getElementById("bookingErr");
+        err.textContent = "";
+
+        if (!name || !contact) {
+          err.textContent = "Please enter your name and phone / WhatsApp / Telegram contact.";
+          document.getElementById("detailsPanel").scrollIntoView({ behavior: "smooth", block: "center" });
+          if (!name) document.getElementById("custName").focus();
+          else document.getElementById("custContact").focus();
+          return;
+        }
+
+        const p = getPreset();
+        const t = calcTotals();
+        const dateObj = DATES.find(function (d) { return d.id === state.dateId; }) || DATES[0];
+        const ref = "#BK-" + Math.floor(1000 + Math.random() * 9000);
+
+        const summary = [
+          "Reference: " + ref,
+          "Business:  " + p.name,
+          "Service:   " + t.svc.name + (t.addons.length ? " (+ " + t.addons.map(function (a) { return a.name; }).join(", ") + ")" : ""),
+          "Speed:     " + (state.speed === "express" ? "Priority / Express (+20%)" : "Standard"),
+          "When:      " + dateObj.label + " at " + state.slot + " (" + t.dur + " min)",
+          "Client:    " + name + " (" + contact + ")",
+          notes ? "Notes:     " + notes : "",
+          "Quote:     $" + t.total + (state.promoApplied ? " (WELCOME10 applied)" : "")
+        ].filter(Boolean).join("\n");
+
+        const list = readBookings();
+        list.unshift({ ref: ref, total: t.total, service: t.svc.name, when: dateObj.label + " " + state.slot, name: name });
+        saveBookings(list);
+        renderSavedBookings();
+
+        document.getElementById("receiptText").textContent = summary;
+        document.getElementById("copyFeedback").textContent = "";
+        document.getElementById("receiptModal").classList.add("open");
+      }
+
+      // Preset switching
+      document.querySelectorAll(".preset-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".preset-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          state.preset = btn.getAttribute("data-preset");
+          state.serviceId = getPreset().services[0].id;
+          state.addonIds = [];
+          renderHeader();
+          renderServices();
+          renderAddons();
+          renderSummary();
+        });
+      });
+
+      // Speed toggle
+      document.querySelectorAll(".seg-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".seg-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          state.speed = btn.getAttribute("data-speed");
+          renderSummary();
+        });
+      });
+
+      // Promo code
+      document.getElementById("applyPromoBtn").addEventListener("click", function () {
+        const code = document.getElementById("promoInput").value.trim().toUpperCase();
+        const st = document.getElementById("promoStatus");
+        if (code === "WELCOME10") {
+          state.promoApplied = true;
+          st.className = "promo-status ok";
+          st.textContent = "WELCOME10 applied — 10% discount included.";
+        } else if (code === "") {
+          state.promoApplied = false;
+          st.className = "promo-status";
+          st.textContent = "Try WELCOME10 for 10% off.";
+        } else {
+          state.promoApplied = false;
+          st.className = "promo-status bad";
+          st.textContent = "Code not recognized. Try WELCOME10.";
+        }
+        renderSummary();
+      });
+
+      document.getElementById("confirmBookingBtn").addEventListener("click", submitBooking);
+      document.getElementById("mobileConfirmBtn").addEventListener("click", submitBooking);
+
+      document.getElementById("clearBookingsBtn").addEventListener("click", function () {
+        saveBookings([]);
+        renderSavedBookings();
+      });
+
+      // Receipt modal actions
+      const modal = document.getElementById("receiptModal");
+      document.getElementById("closeReceiptBtn").addEventListener("click", function () { modal.classList.remove("open"); });
+      modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("open"); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") modal.classList.remove("open"); });
+
+      document.getElementById("copyReceiptBtn").addEventListener("click", function () {
+        const txt = document.getElementById("receiptText").textContent;
+        const fb = document.getElementById("copyFeedback");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            fb.textContent = "Copied summary to clipboard!";
+          }).catch(function () {
+            fb.textContent = "Select the summary box above to copy.";
+          });
+        } else {
+          fb.textContent = "Select the summary box above to copy.";
+        }
+      });
+
+      renderHeader();
+      renderServices();
+      renderAddons();
+      renderDates();
+      renderSlots();
+      renderSummary();
+      renderSavedBookings();
+    })();
+  </script>
+</body>
+</html>
