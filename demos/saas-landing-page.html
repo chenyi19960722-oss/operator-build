@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive SaaS & AI waitlist landing page demo featuring live brand rebranding, ROI calculator, billing toggle, queue manager, and guided product tour." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PulseFlow Launch OS — SaaS & AI Waitlist Landing Page Demo" />
+  <meta property="og:description" content="Interactive SaaS landing page demo with live brand switcher, ROI calculator, billing toggle, and waitlist queue manager." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='system-ui,sans-serif' font-size='16' font-weight='800' fill='%23FFFFFF'%3EP%3C/text%3E%3C/svg%3E" />
   <title>PulseFlow Launch OS — SaaS &amp; AI Waitlist Landing Page Template</title>
   <style>
     /* =====================================================================
@@ -430,10 +435,13 @@
     .mobile-nav-list a:hover { background: var(--surface-2); color: var(--ink); }
     .mobile-nav-actions {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
       gap: 8px;
       padding-top: 10px;
       border-top: 1px solid var(--line);
+    }
+    .mobile-nav-actions #mobileCustomizerBtn {
+      display: none;
     }
 
     /* =====================================================================
@@ -1975,16 +1983,16 @@
        ===================================================================== */
     .toast-stack {
       position: fixed;
-      top: 56px;
-      left: 50%;
-      right: auto;
-      bottom: auto;
-      transform: translateX(-50%);
+      top: auto;
+      left: auto;
+      right: 20px;
+      bottom: 20px;
+      transform: none;
       z-index: 880;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      width: min(380px, calc(100vw - 28px));
+      width: min(360px, calc(100vw - 28px));
       pointer-events: none;
     }
     .toast {
@@ -2016,7 +2024,7 @@
       padding: 2px 4px;
     }
     .toast-close:hover { color: #FFF; }
-    @keyframes toastIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
     /* =====================================================================
        9. GUIDED INTERACTIVE DEMO TOUR (SPOTLIGHT + POPOVER)
@@ -2187,7 +2195,7 @@
       .pricing-controls { padding: 12px; }
       .plan-pills { grid-template-columns: 1fr; }
       .modal-head, .modal-body, .modal-steps { padding-left: 16px; padding-right: 16px; }
-      .toast-stack { top: 52px; right: 12px; left: 12px; bottom: auto; width: auto; transform: none; }
+      .toast-stack { top: auto; right: 12px; left: 12px; bottom: 14px; width: auto; transform: none; }
 
       /* Dock tour popover to bottom on <600px (instant, no stale desktop coordinates) */
       .tour-popover:not(.is-complete-card) {
@@ -3279,6 +3287,9 @@
         el.setAttribute("role", "status");
         el.innerHTML = '<div class="toast-msg">' + escapeHtml(message) + '</div>' +
           '<button type="button" class="toast-close" aria-label="Dismiss notification">×</button>';
+        while (toastStack.children.length >= 2) {
+          toastStack.removeChild(toastStack.firstElementChild);
+        }
         toastStack.appendChild(el);
         var dismissed = false;
         function remove() {

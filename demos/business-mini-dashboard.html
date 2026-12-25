@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive business and revenue mini dashboard demo with SVG charts, order queue & Kanban management, customer CRM, tier reports, and CSV export." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ops Command Center — Business & Revenue Dashboard Demo" />
+  <meta property="og:description" content="Interactive operations dashboard demo with live KPIs, revenue charts, order workflows, dark mode, and CSV export." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='system-ui,sans-serif' font-size='15' font-weight='800' fill='%23FFFFFF'%3EOC%3C/text%3E%3C/svg%3E" />
   <title>Ops Command Center — Business &amp; Revenue Dashboard Demo</title>
   <style>
     /* =========================================================================
@@ -2234,10 +2239,10 @@
                   </svg>
                 </span>
               </div>
-              <div class="kpi-val" id="kpiRevenue">$12,480</div>
+              <div class="kpi-val" id="kpiRevenue">$26,696</div>
               <div class="kpi-foot">
                 <span class="badge badge-ok" id="kpiRevDelta">↑ 14.2% vs prior</span>
-                <span class="kpi-sub" id="kpiRevSub">Demo · $43.94 avg</span>
+                <span class="kpi-sub" id="kpiRevSub">Demo · $94.00 avg</span>
               </div>
             </article>
 
@@ -2902,7 +2907,7 @@
       var RANGE_DATA = {
         "7d": {
           label: "Last 7 Days",
-          baseRevenue: 3140,
+          baseRevenue: 6739,
           revDelta: "↑ 8.4% vs prior 7d",
           baseOrders: 71,
           ordDelta: "↑ 6.0% vs prior 7d",
@@ -2912,13 +2917,13 @@
           onTimePct: 97.2,
           refundPct: 1.1,
           bars: [
-            { label: "Mon", rev: 340, ord: 8, target: 390 },
-            { label: "Tue", rev: 410, ord: 9, target: 420 },
-            { label: "Wed", rev: 390, ord: 9, target: 430 },
-            { label: "Thu", rev: 520, ord: 12, target: 460 },
-            { label: "Fri", rev: 610, ord: 14, target: 520 },
-            { label: "Sat", rev: 490, ord: 11, target: 470 },
-            { label: "Sun", rev: 380, ord: 8, target: 410 }
+            { label: "Mon", rev: 749, ord: 8, target: 820 },
+            { label: "Tue", rev: 860, ord: 9, target: 880 },
+            { label: "Wed", rev: 840, ord: 9, target: 900 },
+            { label: "Thu", rev: 1120, ord: 12, target: 1020 },
+            { label: "Fri", rev: 1320, ord: 14, target: 1150 },
+            { label: "Sat", rev: 1060, ord: 11, target: 1000 },
+            { label: "Sun", rev: 790, ord: 8, target: 850 }
           ],
           channels: [
             { name: "Direct Mobile Link", pct: 48, color: "var(--brand)" },
@@ -2933,7 +2938,7 @@
         },
         "30d": {
           label: "Last 30 Days",
-          baseRevenue: 12480,
+          baseRevenue: 26696,
           revDelta: "↑ 14.2% vs prior 30d",
           baseOrders: 284,
           ordDelta: "↑ 9.8% vs prior 30d",
@@ -2943,10 +2948,10 @@
           onTimePct: 96.4,
           refundPct: 1.2,
           bars: [
-            { label: "Wk 1", rev: 2680, ord: 62, target: 2800 },
-            { label: "Wk 2", rev: 2940, ord: 68, target: 2950 },
-            { label: "Wk 3", rev: 3290, ord: 74, target: 3100 },
-            { label: "Wk 4", rev: 3570, ord: 80, target: 3300 }
+            { label: "Wk 1", rev: 5766, ord: 62, target: 6000 },
+            { label: "Wk 2", rev: 6320, ord: 68, target: 6400 },
+            { label: "Wk 3", rev: 7010, ord: 74, target: 6750 },
+            { label: "Wk 4", rev: 7600, ord: 80, target: 7100 }
           ],
           channels: [
             { name: "Direct Mobile Link", pct: 46, color: "var(--brand)" },
@@ -2961,7 +2966,7 @@
         },
         "90d": {
           label: "Last 90 Days",
-          baseRevenue: 35920,
+          baseRevenue: 77028,
           revDelta: "↑ 21.6% vs prior 90d",
           baseOrders: 812,
           ordDelta: "↑ 17.3% vs prior 90d",
@@ -2971,9 +2976,9 @@
           onTimePct: 96.9,
           refundPct: 1.0,
           bars: [
-            { label: "Month 1", rev: 10600, ord: 242, target: 10200 },
-            { label: "Month 2", rev: 11840, ord: 268, target: 11500 },
-            { label: "Month 3", rev: 13480, ord: 302, target: 12800 }
+            { label: "Month 1", rev: 22788, ord: 242, target: 22000 },
+            { label: "Month 2", rev: 25420, ord: 268, target: 24600 },
+            { label: "Month 3", rev: 28820, ord: 302, target: 27400 }
           ],
           channels: [
             { name: "Direct Mobile Link", pct: 44, color: "var(--brand)" },
@@ -4197,7 +4202,7 @@
             '</div>' +
             '<div class="health-val">' + fulfillmentScore.toFixed(1) + '%</div>' +
             '<div class="health-bar"><div class="health-fill" style="width:' + fulfillmentScore.toFixed(0) + '%; background:var(--ok);"></div></div>' +
-            '<div class="health-desc">Target ≥ 95.0% · ' + highPending + ' high-priority orders awaiting start.</div>' +
+            '<div class="health-desc">Target ≥ 95.0% · ' + highPending + ' high-priority ' + (highPending === 1 ? 'order' : 'orders') + ' awaiting start.</div>' +
           '</div>' +
 
           '<div class="health-item">' +
