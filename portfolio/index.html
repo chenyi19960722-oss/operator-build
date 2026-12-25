@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="OperatorBuild — Fast, mobile-first landing pages, interactive service menus & mini dashboards built by a real operator with 280+ monthly paid orders proven." />
+  <link rel="canonical" href="https://chenyi19960722-oss.github.io/operator-build/portfolio/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="OperatorBuild — Interactive Web Studio | Landing Pages, Booking UI & Mini Dashboards" />
+  <meta property="og:description" content="Fast, mobile-first landing pages, interactive booking & quote flows, and mini operations dashboards — fixed packages $59–$149, zero external bloat." />
+  <meta property="og:url" content="https://chenyi19960722-oss.github.io/operator-build/portfolio/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="OperatorBuild — Interactive Web Studio" />
+  <meta name="twitter:description" content="Fast, mobile-first landing pages, interactive booking & quote flows, and mini operations dashboards — fixed packages $59–$149." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='system-ui,sans-serif' font-size='15' font-weight='800' fill='%23FFFFFF'%3EOB%3C/text%3E%3C/svg%3E" />
   <title>OperatorBuild — Interactive Web Studio | Landing Pages, Booking UI &amp; Mini Dashboards</title>
   <style>
     /* =====================================================================
@@ -2180,8 +2189,14 @@
     }
     .composer-actions {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
       gap: 10px;
+    }
+    .composer-actions .btn {
+      white-space: normal;
+      text-align: center;
+      line-height: 1.25;
+      padding: 11px 16px;
     }
 
     /* =====================================================================
@@ -5537,9 +5552,31 @@
               io.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+        }, { threshold: 0.01, rootMargin: "0px 0px 80px 0px" });
 
         document.querySelectorAll(".sr-reveal").forEach(function (el) { io.observe(el); });
+
+        function revealForHash(hash) {
+          if (!hash || hash.length < 2) return;
+          const sec = document.getElementById(hash.slice(1));
+          if (!sec) return;
+          if (sec.classList.contains("sr-reveal")) {
+            sec.classList.add("is-visible");
+            io.unobserve(sec);
+          }
+          sec.querySelectorAll(".sr-reveal").forEach(function (el) {
+            el.classList.add("is-visible");
+            io.unobserve(el);
+          });
+        }
+
+        if (window.location.hash) revealForHash(window.location.hash);
+        window.addEventListener("hashchange", function () { revealForHash(window.location.hash); });
+        document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+          a.addEventListener("click", function () {
+            revealForHash(a.getAttribute("href"));
+          });
+        });
       }
 
       document.getElementById("langToggle").addEventListener("click", function () {
